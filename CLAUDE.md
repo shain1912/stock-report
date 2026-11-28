@@ -29,6 +29,9 @@ cd android; .\gradlew.bat assembleRelease --no-daemon "-PreactNativeArchitecture
 
 - `arm64-v8a`는 실제 폰용, `x86_64`는 에뮬레이터용이다.
 - 패키지 ID는 `com.stockreport.app`이다. 새 버전을 배포할 때마다 `app.json`의 `version`과 `android.versionCode`를 올린다.
+- **배포는 GitHub Releases**(공개 저장소 `shain1912/stock-report`)로 한다. APK 파일 이름은 항상 `stock-report.apk`로 올린다. 그래야 사용자에게 준 고정 주소 `https://github.com/shain1912/stock-report/releases/latest/download/stock-report.apk`가 계속 최신 버전을 가리킨다.
+  `gh release create vX.Y.Z <폴더>\stock-report.apk --title "재고보고 vX.Y.Z" --notes-file <노트>`
+  릴리스 노트에는 설치 경고를 무시하고 설치하라는 안내와 바뀐 점을 현장 용어로 쓴다.
 - 지금은 템플릿 기본값인 debug 키로 서명된다. 직접 설치(사이드로드)용으로만 쓴다. Play 스토어에 올리려면 업로드 키를 만들어 서명해야 하고, 키 파일은 git에 넣지 않는다.
 
 ## 구조
